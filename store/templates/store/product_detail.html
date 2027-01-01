@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Product Details</title>
+    <link rel="stylesheet" href="{% static 'store/css/style.css' %}">
+</head>
+<body>
+
+    <div class="product-details">
+        <h1>Product Details</h1>
+
+        <h2>{{ product.name }}</h2>
+        {% if product.image %}
+<img src="{{ product.image.url }}"
+     alt="{{ product.name }}"
+     class="product-detail-image">
+{% endif %}
+
+        <p class="price">Price: ₹{{ product.price }}</p>
+
+        <a href="/" class="back-home">Back to Home</a>
+    </div>
+
+</body>
+</html>

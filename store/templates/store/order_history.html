@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Order History</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'store/css/style.css' %}">
+</head>
+<body>
+
+    <div class="container order-history-container">
+
+        <h1>My Order History 📦</h1>
+
+        {% if orders %}
+            {% for order in orders %}
+
+                <div class="product">
+                    <h2>Order ID: {{ order.id }}</h2>
+
+                    <p>Customer Name: {{ order.full_name }}</p>
+                    <p>Total Amount: ₹{{ order.total }}</p>
+                    <p>Order Date: {{ order.created_at }}</p>
+
+                    <p><strong>Order Items:</strong></p>
+                    <p><strong>Order Status:</strong> {{ order.status }}</p>
+                    {% for item in order.items.all %}
+                        <p>
+                            {{ item.product.name }}
+                            - Quantity: {{ item.quantity }}
+                        </p>
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+        {% else %}
+            <p>No orders found!</p>
+        {% endif %}
+
+        <a href="{% url 'home' %}">Continue Shopping</a>
+
+    </div>
+
+</body>
+</html>

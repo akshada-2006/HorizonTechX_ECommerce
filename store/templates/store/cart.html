@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Shopping Cart</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'store/css/style.css' %}">
+</head>
+<body>
+
+    <div class="container cart-container">
+        <h1>My Shopping Cart 🛒</h1>
+
+        {% if cart_items %}
+            {% for item in cart_items %}
+                <div class="product">
+                    <h3>{{ item.product.name }}</h3>
+                    <p>Price: ₹{{ item.product.price }}</p>
+                    <p>Quantity: {{ item.quantity }}</p>
+                    <p>Subtotal: ₹{{ item.subtotal }}</p>
+                    <a class="remove-item" href="{% url 'remove_from_cart' item.product.id %}">Remove</a>
+                </div>
+            {% endfor %}
+
+            <h2>Total: ₹{{ total }}</h2>
+            <a href="{% url 'checkout' %}">Proceed to Checkout 🛒</a>
+
+        {% else %}
+            <h3>Your cart is empty!</h3>
+        {% endif %}
+
+        <a href="{% url 'home' %}">Continue Shopping</a>
+    </div>
+    <script src="{% static 'store/css/js/cart.js' %}"></script>
+
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HorizonTechX E-Commerce</title>
+
+    {% load static %}
+
+    <link rel="stylesheet" href="{% static 'store/css/style.css' %}">
+</head>
+
+<body>
+    {% if messages %}
+    {% for message in messages %}
+        <div class="success-message">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+    <header>
+        <h1>Welcome to HorizonTechX E-Commerce</h1>
+        <p>Your One Stop Shop for Technology Products</p>
+    </header>
+    <div class="auth-links">
+    {% if user.is_authenticated %}
+        <p>Welcome, {{ user.username }}!</p>
+
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
+    {% else %}
+        <a href="{% url 'login' %}">Login</a>
+        |
+        <a href="{% url 'register' %}">Register</a>
+    {% endif %}
+</div>
+
+    <main class="container">
+        <h3>
+    <a href="{% url 'cart' %}">
+        My Cart 🛒 ({{ cart_count }} items)
+    </a>
+</h3>
+<h3>
+    <a href="{% url 'order_history' %}">
+        📦 Order History
+    </a>
+</h3>
+
+        <h2>Our Products</h2>
+
+        <div class="products">
+            
+
+            {% for product in products %}
+
+            <div class="product">
+                {% if product.image %}
+    <img src="{{ product.image.url }}" 
+         alt="{{ product.name }}" 
+         class="product-image">
+{% endif %}
+
+                <h3>{{ product.name }}</h3>
+
+                <p class="price">
+                    Price: ₹{{ product.price }}
+                </p>
+
+                <a href="{% url 'product_detail' product.id %}" class="btn">
+    View Product
+</a>
+<a href="{% url 'add_to_cart' product.id %}" class="back-home">
+    Add to Cart 🛒
+</a>
+
+            </div>
+
+            {% empty %}
+
+            <p>No products available.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>© 2026 HorizonTechX E-Commerce. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
