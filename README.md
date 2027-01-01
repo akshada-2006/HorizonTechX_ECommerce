@@ -38,7 +38,7 @@ Project Structure
 How to Run the Project
 
 1. Clone the repository:
-   "git clone https://github.com/akshada-2006/HorizonTechX_ECommerce.git"
+   "git clone https://github.com/akshada-2006/HorizonTechX_ECommerce/tree/master
 
 2. Open the project folder.
 
